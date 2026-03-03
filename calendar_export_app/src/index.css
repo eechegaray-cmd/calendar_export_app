@@ -1,0 +1,211 @@
+@import 'react-big-calendar/lib/css/react-big-calendar.css';
+
+/* Reset Vite defaults that conflict with our dark layout */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  display: block;
+  min-height: 100vh;
+  background-color: #030712;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── react-big-calendar dark theme overrides ── */
+.rbc-calendar {
+  background: #111827;
+  color: #e5e7eb;
+  border-radius: 12px;
+  border: 1px solid #1f2937;
+  height: 100%;
+  font-size: 13px;
+}
+
+.rbc-header {
+  background: #1f2937;
+  color: #9ca3af;
+  border-bottom: 1px solid #374151 !important;
+  padding: 8px 0;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rbc-month-view,
+.rbc-time-view,
+.rbc-agenda-view {
+  border: none !important;
+}
+
+.rbc-month-row + .rbc-month-row {
+  border-top: 1px solid #1f2937 !important;
+}
+
+.rbc-day-bg + .rbc-day-bg {
+  border-left: 1px solid #1f2937 !important;
+}
+
+.rbc-off-range-bg {
+  background: #0f172a;
+}
+
+.rbc-today {
+  background: #1e3a5f !important;
+}
+
+.rbc-date-cell {
+  color: #9ca3af;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.rbc-date-cell.rbc-now {
+  font-weight: 700;
+  color: #818cf8;
+}
+
+.rbc-show-more {
+  color: #818cf8;
+  background: transparent;
+  font-size: 11px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Time view — Week & Day grid lines */
+.rbc-time-content {
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+.rbc-time-header-content {
+  border-left: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+/* Hour row dividers */
+.rbc-timeslot-group {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+/* Half-hour lines inside each hour group — even softer */
+.rbc-day-slot .rbc-time-slot {
+  border-top: 1px solid rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Vertical column separators — all sources */
+.rbc-day-slot + .rbc-day-slot,
+.rbc-time-header-content .rbc-header + .rbc-header,
+.rbc-time-content > * + * > *,
+.rbc-day-slot .rbc-events-container,
+.rbc-time-gutter,
+.rbc-time-header-gutter + .rbc-time-header-content {
+  border-left: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+/* Kill the library's own #ddd right-side gutter border */
+.rbc-time-view .rbc-time-gutter {
+  border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+.rbc-time-slot {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.rbc-current-time-indicator {
+  background: #6366f1;
+}
+
+/* Agenda view */
+.rbc-agenda-view table.rbc-agenda-table {
+  border: 1px solid #1f2937;
+  border-radius: 8px;
+  color: #e5e7eb;
+}
+
+.rbc-agenda-view table.rbc-agenda-table thead > tr > th {
+  background: #1f2937;
+  color: #9ca3af;
+  border-bottom: 1px solid #374151;
+  padding: 6px 10px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rbc-agenda-view table.rbc-agenda-table tbody > tr > td {
+  border-bottom: 1px solid #1f2937;
+  padding: 8px 10px;
+}
+
+.rbc-agenda-view table.rbc-agenda-table tbody > tr > td + td {
+  border-left: 1px solid #1f2937;
+}
+
+.rbc-agenda-date-cell,
+.rbc-agenda-time-cell {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+/* Event popup */
+.rbc-overlay {
+  background: #1f2937 !important;
+  border: 1px solid #374151 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+}
+
+.rbc-overlay-header {
+  background: #111827 !important;
+  color: #9ca3af !important;
+  border-bottom: 1px solid #374151 !important;
+  padding: 8px 12px !important;
+  font-size: 11px !important;
+}
+
+/* Selection highlight */
+.rbc-slot-selection {
+  background: rgba(99, 102, 241, 0.25) !important;
+  border: 1px solid #6366f1 !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+/* Button reset for rbc internals */
+.rbc-btn-group button,
+.rbc-toolbar button {
+  background: #1f2937;
+  color: #e5e7eb;
+  border: 1px solid #374151;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.rbc-btn-group button:hover,
+.rbc-toolbar button:hover {
+  background: #374151;
+}
+
+.rbc-toolbar button.rbc-active {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: #fff;
+}
